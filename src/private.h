@@ -43,11 +43,26 @@
 #define WIDL_EXPLICIT_AGGREGATE_RETURNS
 
 #include <xgameerr.h>
+#include <xgame.h>
 #include <xsystem.h>
 #include <xgameruntimeinit.h>
 #include <xgameruntimefeature.h>
 #include <xnetworking.h>
+#include <xpackage.h>
 #include <xuser.h>
+#include <xgamesave.h>
+#include <xstore.h>
+#include <xerror.h>
+#include <xgameinvite.h>
+#include <xaccessibility.h>
+#include <xappcapture.h>
+#include <xdisplay.h>
+#include <xgameactivation.h>
+#include <xgameevent.h>
+#include <xgameprotocol.h>
+#include <xgamestreaming.h>
+#include <xgameui.h>
+#include <xpersistentlocalstorage.h>
 #include <xasync.h>
 #include <xasyncprovider.h>
 #include <xtaskqueue.h>
@@ -63,5 +78,30 @@
 #define E_ILLEGAL_METHOD_CALL                              _HRESULT_TYPEDEF_(0x8000000E)
 
 extern IXThreadingImpl *x_threading_impl;
+extern IXGameImpl *x_game_impl;
+extern IXSystemImpl *x_system_impl;
+extern IXSystemAnalyticsImpl *x_system_analytics_impl;
+extern IXNetworkingImpl *x_networking_impl;
+extern IXPackageImpl *x_package_impl;
+extern IXUserImpl *x_user_impl;
+extern IXUserDeviceImpl *x_user_device_impl;
+extern IXGameSaveImpl *x_game_save_impl;
+extern IXStoreImpl *x_store_impl;
+extern IXErrorImpl *x_error_impl;
+extern IXGameInviteImpl *x_game_invite_impl;
+extern IXGameRuntimeFeatureImpl *x_game_runtime_feature_impl;
+extern IXAccessibilityImpl2 *x_accessibility_impl;
+extern IXAppCaptureImpl4 *x_app_capture_impl;
+extern IXAppCaptureMetadataImpl *x_app_capture_metadata_impl;
+extern IXDisplayImpl *x_display_impl;
+extern IXLauncherImpl *x_launcher_impl;
+extern IXGameActivationImpl *x_game_activation_impl;
+extern IXGameEventImpl *x_game_event_impl;
+extern IXGameProtocolImpl *x_game_protocol_impl;
+extern IXGameStreamingImpl3 *x_game_streaming_impl;
+extern IXGameUiImpl4 *x_game_ui_impl;
+extern IXPersistentLocalStorageImpl3 *x_persistent_local_storage_impl;
+
+HRESULT XErrorReportImpl( HRESULT status, LPCSTR message );
 
 #endif

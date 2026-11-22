@@ -103,20 +103,89 @@ HRESULT WINAPI QueryApiImpl( REFCLSID clsid, REFIID iid, void **out )
         return x_threading_impl->QueryInterface( iid, out );
     }
 
+    if ( IsEqualGUID( clsid, CLSID_XGameImpl ) )
+        return x_game_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XSystemImpl ) )
+        return x_system_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XSystemAnalyticsImpl ) )
+        return x_system_analytics_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XNetworkingImpl ) )
+        return x_networking_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XPackageImpl ) )
+        return x_package_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XUserImpl ) )
+        return x_user_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XUserDeviceImpl ) )
+        return x_user_device_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XGameSaveImpl ) )
+        return x_game_save_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XStoreImpl ) )
+        return x_store_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XErrorImpl ) )
+        return x_error_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XGameInviteImpl ) )
+        return x_game_invite_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XGameRuntimeFeatureImpl ) )
+        return x_game_runtime_feature_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XAccessibilityImpl ) )
+        return x_accessibility_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XAppCaptureImpl ) )
+        return x_app_capture_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XAppCaptureMetadataImpl ) )
+        return x_app_capture_metadata_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XDisplayImpl ) )
+        return x_display_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XLauncherImpl ) )
+        return x_launcher_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XGameActivationImpl ) )
+        return x_game_activation_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XGameEventImpl ) )
+        return x_game_event_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XGameProtocolImpl ) )
+        return x_game_protocol_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XGameStreamingImpl ) )
+        return x_game_streaming_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XGameUiImpl ) )
+        return x_game_ui_impl->QueryInterface( iid, out );
+
+    if ( IsEqualGUID( clsid, CLSID_XPersistentLocalStorageImpl ) )
+        return x_persistent_local_storage_impl->QueryInterface( iid, out );
+
     FIXME( "%s not implemented, returning E_NOINTERFACE.\n", debugstr_guid( &clsid ) );
     return REGDB_E_CLASSNOTREG;
 }
 
 HRESULT WINAPI UninitializeApiImpl()
 {
-    TRACE("stub!\n");
-    return E_NOTIMPL;
+    /* Games call it when shutting down subsystems; with E_NOTIMPL Strive aborts the process. */
+    TRACE("\n");
+    return S_OK;
 }
 
 HRESULT WINAPI XErrorReport( HRESULT status, LPCSTR message )
 {
-    TRACE("stub!\n");
-    return E_NOTIMPL;
+    return XErrorReportImpl( status, message );
 }
 
 #ifdef __cplusplus

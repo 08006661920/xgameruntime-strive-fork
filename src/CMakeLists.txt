@@ -11,7 +11,29 @@ add_dependencies(xgameruntime-impl
 
 # System
 target_sources(xgameruntime-impl PRIVATE
-        System/XThreading.cpp )
+        System/AsyncResult.cpp
+        System/XGame.cpp
+        System/XSystem.cpp
+        System/XNetworking.cpp
+        System/XPackage.cpp
+        System/XSystemAnalytics.cpp
+        System/XThreading.cpp
+        System/XodusService.cpp
+        System/XUser.cpp
+        System/XGameSave.cpp
+        System/XStore.cpp
+        System/XError.cpp
+        System/XGameInvite.cpp
+        System/XGameRuntimeFeature.cpp
+        System/XAccessibility.cpp
+        System/XAppCapture.cpp
+        System/XDisplay.cpp
+        System/XGameActivation.cpp
+        System/XGameEvent.cpp
+        System/XGameProtocol.cpp
+        System/XGameStreaming.cpp
+        System/XGameUi.cpp
+        System/XPersistentLocalStorage.cpp )
 
 # System/Threading (based on libHttpClient)
 target_sources(xgameruntime-impl PRIVATE
@@ -21,7 +43,9 @@ target_sources(xgameruntime-impl PRIVATE
         System/Threading/XTaskQueue.cpp )
 
 target_link_libraries( xgameruntime-impl PRIVATE
-        xgameruntime-common )
+        xgameruntime-common
+        runtimeobject
+        ws2_32 )
 
 target_include_directories(xgameruntime-impl
         PUBLIC
